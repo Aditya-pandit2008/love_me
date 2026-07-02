@@ -1,24 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hey Beautiful ❤️</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="responsive.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
     <!-- Custom Cursor -->
     <div id="custom-cursor">❤️</div>
-    
+
     <!-- Background Elements -->
     <div class="background-animations" id="bg-animations">
         <!-- Floating hearts and stars will be injected here via JS -->
     </div>
-    
+
     <!-- Audio -->
     <audio id="bg-music" loop>
-        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-acoustic-guitar-268.mp3" type="audio/mpeg">
+        <source src="music.mp3" type="audio/mpeg">
     </audio>
     <button id="mute-btn" class="glass-btn">🎵 Play Music</button>
 
@@ -89,7 +94,7 @@
             <div class="input-group">
                 <input type="text" id="my-name" placeholder="Your Name" value="Me">
                 <span class="plus-sign">+</span>
-                <input type="text" id="her-name" placeholder="Her Name">
+                <input type="text" id="her-name" placeholder="Your Name">
             </div>
             <button id="calc-btn" class="glass-btn">Calculate</button>
             <div id="calc-result" class="hidden">
@@ -166,5 +171,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="responsive.js"></script>
 </body>
+
 </html>
