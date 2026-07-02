@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hey Beautiful ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div id="custom-cursor">❤️</div>
+    
+    <!-- Background Elements -->
+    <div class="background-animations" id="bg-animations">
+        <!-- Floating hearts and stars will be injected here via JS -->
+    </div>
+    
+    <!-- Audio -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-romantic-acoustic-guitar-268.mp3" type="audio/mpeg">
+    </audio>
+    <button id="mute-btn" class="glass-btn">🎵 Play Music</button>
+
+    <!-- Floating Messages Container -->
+    <div id="floating-messages-container"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section id="hero" class="glass-panel">
+            <h1 class="bounce-in">Hey Beautiful ❤️ <img src="image.png" alt="Waving Cat" class="inline-cat"></h1>
+            <p class="subtitle fade-in">I built this little world just for you...</p>
+            <button id="hero-btn" class="glass-btn pulse">Click Me... If You Dare 😼</button>
+        </section>
+
+        <!-- Story Section -->
+        <section id="story" class="glass-panel hidden">
+            <div id="story-text" class="typewriter-text"></div>
+            <img id="story-cat" src="" alt="Story Cat" class="hidden bounce">
+            <button id="next-story-btn" class="glass-btn hidden">Next ➔</button>
+        </section>
+
+        <!-- Madness Meter Section -->
+        <section id="madness" class="glass-panel hidden">
+            <h2>Love Madness Meter</h2>
+            <div class="meter-container">
+                <div id="meter-fill" class="meter-fill"></div>
+            </div>
+            <p id="meter-text" class="meter-text">0% - Normal Human</p>
+        </section>
+
+        <!-- Memory Gallery -->
+        <section id="gallery" class="glass-panel hidden">
+            <h2>Our Imaginary Memories</h2>
+            <div class="polaroid-container">
+                <div class="polaroid">
+                    <img src="image1.png" alt="Memory 1">
+                    <p>"If I had a photo with you..."</p>
+                </div>
+                <div class="polaroid">
+                    <img src="image2.png" alt="Memory 2">
+                    <p>"I'd frame it forever."</p>
+                </div>
+                <div class="polaroid">
+                    <img src="image3.png" alt="Memory 3">
+                    <p>"I imagine us laughing together."</p>
+                </div>
+                <div class="polaroid">
+                    <img src="image4.png" alt="Memory 4">
+                    <p>"I hope one day these become real memories."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pop the Bubbles -->
+        <section id="bubbles" class="glass-panel hidden">
+            <h2>Pop the Bubbles to Reveal Why I Love You</h2>
+            <p id="bubble-count">Bubbles left: 5</p>
+            <div id="bubble-container" class="bubble-area">
+                <!-- Bubbles injected via JS -->
+            </div>
+            <div id="reasons-list" class="reasons-list"></div>
+            <button id="next-bubble-btn" class="glass-btn hidden">You popped them all! Next ➔</button>
+        </section>
+
+        <!-- Love Calculator -->
+        <section id="calculator" class="glass-panel hidden">
+            <h2>Love Calculator</h2>
+            <div class="input-group">
+                <input type="text" id="my-name" placeholder="Your Name" value="Me">
+                <span class="plus-sign">+</span>
+                <input type="text" id="her-name" placeholder="Her Name">
+            </div>
+            <button id="calc-btn" class="glass-btn">Calculate</button>
+            <div id="calc-result" class="hidden">
+                <h3 id="calc-percentage">0%</h3>
+                <p id="calc-message"></p>
+            </div>
+        </section>
+
+        <!-- Scratch Card -->
+        <section id="scratch" class="glass-panel hidden">
+            <h2>Scratch to Reveal a Secret</h2>
+            <div class="scratch-container">
+                <div class="scratch-secret">
+                    <h3>You are my ultimate jackpot 🎰❤️</h3>
+                    <img src="image.png" width="80" alt="Jackpot Cat" style="border-radius:10px; margin-top:10px;">
+                </div>
+                <canvas id="scratch-canvas" width="300" height="150"></canvas>
+            </div>
+            <button id="next-scratch-btn" class="glass-btn hidden">Continue ➔</button>
+        </section>
+
+        <!-- Fake Loading Screen -->
+        <section id="loading-screen" class="glass-panel hidden">
+            <div class="loader"></div>
+            <h2 id="loading-text">Calculating chances...</h2>
+        </section>
+
+        <!-- Countdown -->
+        <section id="countdown" class="glass-panel hidden">
+            <h2>Every second I fall for you a little more...</h2>
+            <div id="timer" class="timer-display">0</div>
+            <p>Seconds since you stole my heart.</p>
+        </section>
+
+        <!-- Confession Section -->
+        <section id="confession" class="glass-panel hidden">
+            <h1 id="confession-text1">I Like You...</h1>
+            <h1 id="confession-text2" class="hidden">No...</h1>
+            <h1 id="confession-text3" class="hidden massive-text">I REALLY REALLY REALLY LOVE YOU ❤️</h1>
+            <img src="image.png" alt="Clapping Cat" id="clapping-cat" class="hidden">
+        </section>
+
+        <!-- Final Proposal -->
+        <section id="proposal" class="glass-panel hidden">
+            <h1 class="proposal-title">Will You Be Mine?</h1>
+            <div class="proposal-buttons">
+                <button id="yes-btn" class="glass-btn yes-btn">❤️ YES</button>
+                <button id="no-btn" class="glass-btn no-btn">💔 NO</button>
+            </div>
+            <div id="force-yes-container" class="hidden">
+                <p id="force-yes-msg">Type YES Below ❤️</p>
+                <input type="text" id="yes-input" placeholder="YES">
+                <button id="submit-yes-btn" class="glass-btn">Submit</button>
+            </div>
+        </section>
+
+        <section id="celebration" class="glass-panel hidden">
+            <h1>You just made me the happiest person alive ❤️</h1>
+            <p class="promise-text">I promise to make you smile every day.</p>
+            <div class="celebrate-cats">
+                <img src="image1.png" alt="Happy Cat 1">
+                <img src="image2.png" alt="Happy Cat 2">
+                <img src="image3.png" alt="Happy Cat 3">
+            </div>
+        </section>
+    </div>
+
+    <!-- Cat Rain Button -->
+    <button id="cat-rain-btn" class="glass-btn floating-btn">Need More Cats 😺</button>
+
+    <footer>
+        <p>Made with ❤️, madness, and an unhealthy amount of thinking about you.</p>
+        <p class="small-text">From someone who is hopelessly in love with you.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
