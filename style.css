@@ -1,11 +1,11 @@
 :root {
-    --primary-color: #ffb6c1;
-    --secondary-color: #e6e6fa;
-    --accent-color: #ff3366; /* Deeper, more romantic red/pink */
-    --text-color: #5a3a4a; /* Warmer text color */
-    --glass-bg: rgba(255, 255, 255, 0.45);
-    --glass-border: rgba(255, 255, 255, 0.7);
-    --glass-shadow: 0 10px 40px 0 rgba(255, 105, 180, 0.3);
+    --primary-color: #f4a7b9;
+    --secondary-color: #d8c7ff;
+    --accent-color: #b62d5d;
+    --text-color: #50394a;
+    --glass-bg: rgba(255, 250, 252, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.82);
+    --glass-shadow: 0 18px 55px rgba(130, 49, 90, 0.22);
 }
 
 * {
@@ -24,7 +24,11 @@
 
 body {
     font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    background:
+        radial-gradient(circle at 15% 15%, rgba(255, 238, 244, 0.95), transparent 24%),
+        radial-gradient(circle at 85% 78%, rgba(225, 209, 255, 0.75), transparent 28%),
+        linear-gradient(135deg, #ffd9e4 0%, #f7c8d7 42%, #bda8d8 100%);
+    background-size: cover;
     color: var(--text-color);
     overflow-x: hidden;
     scroll-behavior: smooth;
@@ -36,7 +40,9 @@ body {
 }
 
 body.dreamy-pink {
-    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    background:
+        radial-gradient(circle at 50% 20%, rgba(255, 239, 246, 0.9), transparent 35%),
+        linear-gradient(135deg, #f6b5c7 0%, #dcb7d6 48%, #9d86bd 100%);
 }
 
 /* Custom Cursor */
@@ -384,8 +390,9 @@ section {
     font-size: clamp(3rem, 12vw, 5rem);
     animation: heartbeat 2s infinite cubic-bezier(0.28, 0.84, 0.42, 1);
     background: -webkit-linear-gradient(45deg, #ff3366, #ff758c);
+    background: linear-gradient(45deg, #ff3366, #ff758c);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 @keyframes heartbeat {
@@ -551,6 +558,8 @@ footer {
     margin-top: auto;
     background: rgba(255,255,255,0.3);
     backdrop-filter: blur(5px);
+    color: #6a3a57;
+    border-top: 1px solid rgba(255,255,255,.38);
 }
 
 .small-text {
@@ -566,6 +575,9 @@ footer {
     .proposal-title { font-size: 2.5rem; }
     .glass-panel { padding: 20px; }
     .polaroid { width: 100%; max-width: 250px; }
+    .glass-panel { margin: 12px auto; }
+    #mute-btn { top: 12px; right: 12px; }
+    #cat-rain-btn { bottom: 12px; right: 12px; }
 }
 
 /* Bubbles */
@@ -641,5 +653,269 @@ footer {
     height: 100%;
     cursor: none;
     transition: opacity 0.8s ease-in-out;
+}
+
+/* Journey Progress Indicator */
+#love-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    z-index: 10001;
+    background: rgba(255,255,255,.25);
+}
+
+#love-progress-fill {
+    display: block;
+    width: 8%;
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    background: linear-gradient(90deg, #b62d5d, #f58aa3, #d7c2ff);
+    box-shadow: 0 0 12px rgba(182,45,93,.55);
+    transition: width .8s cubic-bezier(.25,.8,.25,1);
+}
+
+/* Final premium polish */
+body {
+    background:
+        radial-gradient(circle at 12% 10%, rgba(255, 244, 248, 0.95) 0, transparent 23%),
+        radial-gradient(circle at 88% 82%, rgba(218, 201, 244, 0.68) 0, transparent 27%),
+        linear-gradient(135deg, #f9ccd8 0%, #edbfd3 45%, #c6add9 100%);
+    background-size: cover;
+    animation: none;
+}
+
+body.dreamy-pink {
+    background:
+        radial-gradient(circle at 50% 18%, rgba(255, 245, 249, 0.9), transparent 34%),
+        linear-gradient(135deg, #f2aec1 0%, #ddb4d1 52%, #a58dc2 100%);
+}
+
+.glass-panel {
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,245,249,.48));
+    box-shadow: 0 22px 60px rgba(113, 55, 91, 0.16), inset 0 1px 0 rgba(255,255,255,.86);
+}
+
+.glass-btn {
+    min-height: 48px;
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 8px 22px rgba(168,57,103,.14);
+}
+
+#mute-btn,
+#cat-rain-btn {
+    background: rgba(255,250,252,.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+#story-text { line-height: 1.55; }
+
+.polaroid {
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(100, 58, 84, 0.18);
+}
+
+.bubble-area {
+    border-radius: 24px;
+    background: linear-gradient(145deg, rgba(255,255,255,.28), rgba(255,255,255,.08));
+    border: 1px solid rgba(255,255,255,.42);
+}
+
+.bubble { touch-action: manipulation; }
+.scratch-container { border: 1px solid rgba(255,255,255,.8); }
+
+@media (hover: none) and (pointer: coarse) {
+    .glass-btn,
+    .bubble,
+    .polaroid,
+    input,
+    canvas { cursor: pointer; }
+}
+
+@media (max-width: 768px) {
+    html { scroll-padding-top: 10px; }
+
+    body {
+        background:
+            radial-gradient(circle at 50% 5%, rgba(255, 248, 250, 0.85), transparent 25%),
+            linear-gradient(155deg, #f9cbd8 0%, #ecc1d5 48%, #bda8d3 100%);
+    }
+
+    .container { padding: 18px 0 30px; }
+    section { min-height: 72svh; }
+
+    .glass-panel {
+        width: calc(100% - 24px);
+        max-width: 520px;
+        min-height: auto;
+        margin: 8px auto 16px;
+        padding: 24px 16px;
+        border-radius: 22px;
+        transform: none !important;
+    }
+
+    h1 { font-size: clamp(2.1rem, 11vw, 3rem); }
+    h2 { font-size: clamp(1.75rem, 8vw, 2.35rem); }
+    p { font-size: 1rem; line-height: 1.65; }
+
+    .glass-btn {
+        width: 100%;
+        max-width: 280px;
+        padding: 13px 18px;
+        margin-top: 18px;
+        font-size: 1rem;
+    }
+
+    #mute-btn,
+    #cat-rain-btn {
+        width: auto;
+        min-height: 44px;
+        max-width: none;
+        margin: 0;
+        padding: 9px 12px;
+        font-size: .82rem;
+        border-radius: 22px;
+    }
+
+    #mute-btn { top: 10px; right: 10px; }
+    #cat-rain-btn { bottom: 10px; right: 10px; }
+
+    .subtitle span { font-size: 1.12em; }
+    .inline-cat { width: 42px; height: 42px; }
+
+    #story-text {
+        min-height: 76px;
+        font-size: clamp(1.35rem, 7vw, 1.75rem);
+    }
+
+    #story-cat {
+        width: 170px;
+        max-height: 170px;
+        object-fit: cover;
+    }
+
+    .meter-container { height: 34px; }
+    .meter-text { font-size: 1.15rem; }
+
+    .polaroid-container {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .polaroid {
+        width: 100%;
+        max-width: none;
+        padding: 8px 8px 18px;
+    }
+
+    .polaroid img {
+        height: 130px;
+        margin-bottom: 7px;
+    }
+
+    .polaroid p {
+        font-size: clamp(.88rem, 4vw, 1.1rem);
+        line-height: 1.25;
+    }
+
+    .bubble-area {
+        height: 220px;
+        margin: 12px 0;
+        overflow: hidden;
+    }
+
+    .bubble {
+        width: 52px;
+        height: 52px;
+        font-size: 20px;
+    }
+
+    .reasons-list p {
+        font-size: .95rem;
+        line-height: 1.45;
+    }
+
+    .input-group {
+        gap: 8px;
+        flex-direction: column;
+    }
+
+    .input-group input { width: min(260px, 100%); }
+
+    .plus-sign {
+        height: 28px;
+        line-height: 28px;
+        font-size: 1.6rem;
+    }
+
+    .scratch-container {
+        width: min(300px, 88vw);
+        height: 150px;
+    }
+
+    .proposal-buttons {
+        width: 100%;
+        height: 150px;
+        gap: 12px;
+        align-items: flex-start;
+        margin-top: 18px;
+    }
+
+    .proposal-buttons .glass-btn {
+        width: 128px;
+        max-width: 128px;
+        font-size: 1.05rem;
+    }
+
+    .yes-btn { position: relative; z-index: 2; }
+
+    .no-btn {
+        right: auto;
+        left: calc(50% + 8px);
+        top: 8px;
+    }
+
+    #force-yes-container {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    #yes-input {
+        width: 100%;
+        max-width: 260px;
+        margin: 0 auto 8px;
+    }
+
+    #force-yes-container .glass-btn { max-width: 260px; }
+
+    .celebrate-cats { gap: 8px; }
+
+    .celebrate-cats img {
+        width: 92px;
+        height: 92px;
+    }
+
+    .floating-msg {
+        max-width: calc(100vw - 30px);
+        padding: 9px 14px;
+        font-size: 1.05rem;
+        text-align: center;
+    }
+
+    footer { padding: 18px 16px 82px; }
+    footer p { font-size: .9rem; }
+}
+
+@media (max-width: 380px) {
+    .glass-panel { width: calc(100% - 16px); padding: 20px 12px; }
+    .polaroid-container { grid-template-columns: 1fr; }
+    .polaroid img { height: 150px; }
+    .proposal-buttons .glass-btn { width: 116px; max-width: 116px; }
+    .celebrate-cats img { width: 82px; height: 82px; }
 }
 

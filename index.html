@@ -3,8 +3,10 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hey Beautiful ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#dba7c2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>A Little Surprise, Just for You ❤️</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="responsive.css">
     <link
@@ -27,6 +29,11 @@
     </audio>
     <button id="mute-btn" class="glass-btn">🎵 Play Music</button>
 
+    <!-- A tiny progress hint makes the surprise feel like a journey -->
+    <div id="love-progress" aria-label="Surprise progress">
+        <span id="love-progress-fill"></span>
+    </div>
+
     <!-- Floating Messages Container -->
     <div id="floating-messages-container"></div>
 
@@ -34,8 +41,8 @@
         <!-- Hero Section -->
         <section id="hero" class="glass-panel">
             <h1 class="bounce-in">Hey Beautiful ❤️ <img src="image.png" alt="Waving Cat" class="inline-cat"></h1>
-            <p class="subtitle fade-in">I built this little world just for you...</p>
-            <button id="hero-btn" class="glass-btn pulse">Click Me... If You Dare 😼</button>
+            <p class="subtitle fade-in">I made this little world only for you.<br><span>There are a few secrets hidden inside...</span></p>
+            <button id="hero-btn" class="glass-btn pulse">Unlock your surprise ✨</button>
         </section>
 
         <!-- Story Section -->
@@ -94,7 +101,7 @@
             <div class="input-group">
                 <input type="text" id="my-name" placeholder="Your Name" value="Me">
                 <span class="plus-sign">+</span>
-                <input type="text" id="her-name" placeholder="Your Name">
+                <input type="text" id="her-name" placeholder="Your beautiful name">
             </div>
             <button id="calc-btn" class="glass-btn">Calculate</button>
             <div id="calc-result" class="hidden">
@@ -131,15 +138,15 @@
 
         <!-- Confession Section -->
         <section id="confession" class="glass-panel hidden">
-            <h1 id="confession-text1">I Like You...</h1>
-            <h1 id="confession-text2" class="hidden">No...</h1>
-            <h1 id="confession-text3" class="hidden massive-text">I REALLY REALLY REALLY LOVE YOU ❤️</h1>
+            <h1 id="confession-text1">There is something I have never said perfectly...</h1>
+            <h1 id="confession-text2" class="hidden">Maybe these words are enough...</h1>
+            <h1 id="confession-text3" class="hidden massive-text">I LOVE YOU MORE THAN WORDS CAN EVER EXPLAIN ❤️</h1>
             <img src="image.png" alt="Clapping Cat" id="clapping-cat" class="hidden">
         </section>
 
         <!-- Final Proposal -->
         <section id="proposal" class="glass-panel hidden">
-            <h1 class="proposal-title">Will You Be Mine?</h1>
+            <h1 class="proposal-title">Will you make me the happiest person and be mine? 🌹</h1>
             <div class="proposal-buttons">
                 <button id="yes-btn" class="glass-btn yes-btn">❤️ YES</button>
                 <button id="no-btn" class="glass-btn no-btn">💔 NO</button>
@@ -153,7 +160,7 @@
 
         <section id="celebration" class="glass-panel hidden">
             <h1>You just made me the happiest person alive ❤️</h1>
-            <p class="promise-text">I promise to make you smile every day.</p>
+            <p class="promise-text">I promise to protect your smile and keep finding new reasons to make you feel special.</p>
             <div class="celebrate-cats">
                 <img src="image1.png" alt="Happy Cat 1">
                 <img src="image2.png" alt="Happy Cat 2">

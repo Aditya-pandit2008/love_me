@@ -55,11 +55,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // ----------------------------------------------------
     const catImages = ['image.png', 'image1.png', 'image2.png', 'image3.png', 'image4.png'];
     const randomMessages = [
-        "You are my favorite thought every morning 🌅",
-        "Just thinking about you makes my heart race ❤️",
-        "I never knew love could feel this magical ✨",
-        "You've brought so much light into my world.",
-        "Every love song suddenly makes perfect sense."
+        "If my heart had a favorite place, it would always be beside you 🌹",
+        "One smile from you—and the whole world feels softer.",
+        "I keep finding little reasons to think about you 💭",
+        "You turned ordinary moments into my favorite memories.",
+        "No matter the day, you are always my best feeling. ❤️"
     ];
     const floatingContainer = document.getElementById('floating-messages-container');
 
@@ -95,6 +95,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function showSection(id) {
         Object.values(sections).forEach(sec => sec.classList.add('hidden'));
         sections[id].classList.remove('hidden');
+
+        const progressMap = {
+            hero: 8, story: 18, madness: 30, gallery: 42, bubbles: 54,
+            calculator: 66, scratch: 76, loading: 84, countdown: 90,
+            confession: 96, proposal: 100, celebration: 100
+        };
+        const progress = document.getElementById('love-progress-fill');
+        if (progress) progress.style.width = (progressMap[id] || 8) + '%';
+
         sections[id].scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -119,14 +128,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. Story Section
     // ----------------------------------------------------
     const storyMessages = [
-        "At first, I thought you were just another girl...",
-        "Then, my brain completely stopped working.",
-        "My heart forgot who it belonged to.",
-        "Now, every single notification makes me hope it's you.",
-        "I catch myself smiling like an idiot just thinking about you.",
-        "My friends think I've gone completely crazy...",
-        "And honestly? They are exactly right.",
-        "Because I am completely, absolutely, and ridiculously in love with you."
+        "There is a secret I wanted to tell you very carefully...",
+        "Before you, life felt beautiful—but never this magical.",
+        "Now even a simple notification makes my heart hurry.",
+        "I catch myself smiling whenever I remember you.",
+        "Sometimes I wonder how someone can feel this precious.",
+        "And then I realize... it's not a wonder. It's you.",
+        "This may be silly, but my happiest thoughts always begin with your name.",
+        "So here is the truth: you are the person I love with my whole heart."
     ];
     let storyIndex = 0;
     const storyText = document.getElementById('story-text');
@@ -246,16 +255,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ----------------------------------------------------
-    // 6. Fake Loading Screen
+    // Fake Loading Screen
     // ----------------------------------------------------
     function startLoading() {
         const loadText = document.getElementById('loading-text');
         const msgs = [
-            "Calculating chances...",
-            "Consulting Cupid...",
-            "Feeding Cats...",
-            "Checking Your Smile...",
-            "Result Found ❤️"
+            "Counting every reason...",
+            "Asking Cupid for permission 💌",
+            "Finding the perfect words...",
+            "Confirming that you are truly precious...",
+            "Secret unlocked ❤️"
         ];
         let idx = 0;
         const interval = setInterval(() => {
@@ -356,25 +365,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function moveNoButton() {
         noAttempts++;
-        const x = Math.random() * (window.innerWidth - 100);
-        const y = Math.random() * (window.innerHeight - 100);
-        const rotation = Math.random() * 360;
-        const scale = Math.random() * 0.5 + 0.5;
 
-        noBtn.style.position = 'fixed';
-        noBtn.style.left = x + 'px';
-        noBtn.style.top = y + 'px';
-        noBtn.style.transform = `rotate(${rotation}deg) scale(${scale})`;
+        if (window.innerWidth <= 768) {
+            const buttons = noBtn.closest('.proposal-buttons');
+            const rect = buttons.getBoundingClientRect();
+            const maxX = Math.max(8, rect.width - noBtn.offsetWidth - 8);
+            const x = Math.random() * maxX;
+            const y = 8 + Math.random() * 80;
+
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.right = 'auto';
+            noBtn.style.transform = `rotate(${Math.random() * 12 - 6}deg) scale(.92)`;
+        } else {
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 120);
+            const rotation = Math.random() * 360;
+            const scale = Math.random() * 0.5 + 0.5;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.right = 'auto';
+            noBtn.style.transform = `rotate(${rotation}deg) scale(${scale})`;
+        }
 
         if (noAttempts >= 10) {
             noBtn.classList.add('hidden');
             forceYesContainer.classList.remove('hidden');
-            const forceMsg = document.createElement('div');
-            forceMsg.innerHTML = "Looks like the universe wants you to press YES 😌";
-            forceMsg.style.fontFamily = "'Fredoka One', cursive";
-            forceMsg.style.color = "var(--accent-color)";
-            forceMsg.style.marginBottom = "15px";
-            forceYesContainer.insertBefore(forceMsg, forceYesContainer.firstChild);
         }
     }
 
@@ -499,11 +518,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextBubbleBtn = document.getElementById('next-bubble-btn');
     const bubbleCountText = document.getElementById('bubble-count');
     const reasons = [
-        "The gentle way you look at me",
-        "Your beautiful, radiant smile",
-        "The warmth of your kind heart",
-        "How you make everything feel okay",
-        "Simply because you are you."
+        "The way your presence makes me feel at home",
+        "Your smile, which is impossible to forget",
+        "The kindness that makes you so beautiful",
+        "How safe and alive you make ordinary moments feel",
+        "Simply because loving you feels completely natural"
     ];
     let bubblesLeft = 5;
 
